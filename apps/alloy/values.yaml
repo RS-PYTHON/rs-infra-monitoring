@@ -235,8 +235,21 @@ alloy:
         stage.match {
           selector = "{app=~\"rs-.+\"}"
 
+          // Group a multi-line log (stack trace, message on several lines) into a single log entry,
+          // with the level, logger and OpenTelemetry metadata of its first line.
+          // The rs-server and rs-dpr-service log formatters indent the next lines of a multi-line log,
+          // so a new log entry starts on each line that doesn't start with a whitespace.
+          // It must run after stage.decolorize (the log level is colored) and before stage.labels
+          // (the lines are grouped by stream, i.e. by labels).
+          stage.multiline {
+            firstline     = "^\\S"
+            max_lines     = 1000
+            max_wait_time = "3s"
+          }
+
+          // NOTE: the (?s) flag is at the beginning so the msg group also matches the next lines.
           stage.regex {
-            expression = "(?:(?s)(?P<time>\\S+?) (?P<level>DEBUG|INFO|WARNING|ERROR|CRITICAL) \\[(?P<otel>.+?)\\] \\((?P<logger>.+?)\\) )?(?P<msg>.*)"
+            expression = "(?s)(?:(?P<time>\\S+?) (?P<level>DEBUG|INFO|WARNING|ERROR|CRITICAL) \\[(?P<otel>.+?)\\] \\((?P<logger>.+?)\\) )?(?P<msg>.*)"
           }
 
           stage.labels {
