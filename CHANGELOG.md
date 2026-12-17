@@ -13,6 +13,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 >- **Fixed** for any bug fixes.
 >- **Security** in case of vulnerabilities.
 
+## [1.0a17] - 2026-12-17
+
+### Fixed
+
+- [RSPY-704](https://github.com/RS-PYTHON/rs-infra-monitoring/pull/71) : Group the multi-line rs-server logs into a single Loki entry
+
 ## [1.0a15] - 2026-10-22
 
 ### Added
